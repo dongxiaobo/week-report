@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.weeklyreport.mapper.ScheduleTaskMapper">
+    <resultMap id="BaseResultMap" type="com.weeklyreport.entity.ScheduleTask">
+        <id column="id" property="id"/>
+        <result column="task_name" property="taskName"/>
+        <result column="cron_expression" property="cronExpression"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="recipient_ids" property="recipientIds"/>
+        <result column="subject" property="subject"/>
+        <result column="content" property="content"/>
+        <result column="enabled" property="enabled"/>
+        <result column="last_run_time" property="lastRunTime"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+    <select id="selectAll" resultMap="BaseResultMap">SELECT * FROM schedule_task ORDER BY id</select>
+    <select id="selectById" resultMap="BaseResultMap">SELECT * FROM schedule_task WHERE id = #{id}</select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO schedule_task (task_name, cron_expression, sender_id, recipient_ids, subject, content, enabled)
+        VALUES (#{taskName}, #{cronExpression}, #{senderId}, #{recipientIds}, #{subject}, #{content}, #{enabled})
+    </insert>
+    <update id="updateById">
+        UPDATE schedule_task
+        SET task_name = #{taskName},
+            cron_expression = #{cronExpression},
+            sender_id = #{senderId},
+            recipient_ids = #{recipientIds},
+            subject = #{subject},
+            content = #{content},
+            enabled = #{enabled},
+            last_run_time = #{lastRunTime},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">DELETE FROM schedule_task WHERE id = #{id}</delete>
+</mapper>
